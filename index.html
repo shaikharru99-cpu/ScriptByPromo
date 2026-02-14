@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free UPI Cash Win - Neon</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter}
+body{
+background:#020617;
+overflow:hidden;
+color:#fff;
+}
+
+/* Neon animated bg */
+body:before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 20% 30%,rgba(0,255,170,.25),transparent 40%),
+radial-gradient(circle at 80% 70%,rgba(0,200,255,.25),transparent 45%);
+animation:move 8s linear infinite alternate;
+}
+@keyframes move{
+from{transform:translateY(-20px)}
+to{transform:translateY(20px)}
+}
+
+.wrapper{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:16px;
+position:relative;
+z-index:2;
+}
+
+.app{
+width:100%;
+max-width:420px;
+background:rgba(15,23,42,.8);
+backdrop-filter:blur(18px);
+border-radius:28px;
+padding:26px;
+border:1px solid rgba(0,255,170,.4);
+box-shadow:0 0 45px rgba(0,255,170,.4);
+animation:fade .4s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(15px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.hidden{display:none}
+
+h1{
+text-align:center;
+font-size:22px;
+color:#00ffcc;
+text-shadow:0 0 20px rgba(0,255,170,.8);
+margin-bottom:12px;
+}
+
+.sub{
+text-align:center;
+font-size:14px;
+color:#cbd5e1;
+margin-bottom:18px;
+}
+
+.badge{
+text-align:center;
+background:#00ffcc;
+color:#000;
+font-size:12px;
+padding:6px 12px;
+border-radius:20px;
+font-weight:700;
+margin-bottom:14px;
+}
+
+/* Cards */
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+.card{
+background:#0f172a;
+border:1px solid rgba(0,255,170,.4);
+padding:20px;
+border-radius:18px;
+text-align:center;
+cursor:pointer;
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px rgba(0,255,170,.7);
+}
+
+.card.active{
+background:#00ffcc;
+color:#000;
+}
+
+.amount{
+font-size:22px;
+font-weight:800;
+color:#00ffcc;
+}
+
+.card.active .amount{color:#000}
+
+/* Button */
+.btn{
+width:100%;
+height:52px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#00ffcc,#00ccff,#00ffcc);
+background-size:200%;
+animation:glow 3s linear infinite;
+font-weight:800;
+margin-top:18px;
+cursor:pointer;
+}
+
+@keyframes glow{
+to{background-position:200%}
+}
+
+.btn:disabled{
+background:#334155;
+animation:none;
+}
+
+/* Input */
+input{
+width:100%;
+height:48px;
+border-radius:14px;
+border:1px solid rgba(0,255,170,.4);
+background:#0f172a;
+color:#fff;
+padding:12px;
+margin-top:10px;
+}
+
+.error{
+color:#ef4444;
+font-size:13px;
+margin-top:6px;
+display:none;
+}
+
+/* Loader */
+.loader{
+width:60px;
+height:60px;
+border-radius:50%;
+border:5px solid rgba(255,255,255,.2);
+border-top-color:#00ffcc;
+margin:20px auto;
+animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Tasks */
+.taskGrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.task{
+background:#0f172a;
+border:1px solid rgba(0,255,170,.4);
+padding:14px;
+border-radius:14px;
+text-align:center;
+cursor:pointer;
+font-weight:700;
+transition:.3s;
+}
+
+.task.joined{
+background:#00ffcc;
+color:#000;
+box-shadow:0 0 20px rgba(0,255,170,.9);
+}
+
+.infoBox{
+background:#0f172a;
+border:1px solid rgba(0,255,170,.3);
+padding:12px;
+border-radius:12px;
+margin-bottom:14px;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+<div class="app">
+
+<!-- PAGE 1 -->
+<section id="p1">
+<div class="badge">DEMO MODE</div>
+<h1>Select Reward</h1>
+<div class="grid">
+<div class="card" data-v="₹100"><div class="amount">₹100</div></div>
+<div class="card" data-v="₹200"><div class="amount">₹200</div></div>
+<div class="card" data-v="₹300"><div class="amount">₹300</div></div>
+<div class="card" data-v="₹500"><div class="amount">₹500</div></div>
+</div>
+<button id="next1" class="btn" disabled>SELECT AMOUNT</button>
+</section>
+
+<!-- CONNECT -->
+<section id="p2" class="hidden">
+<h1>Connecting Secure Server...</h1>
+<div class="loader"></div>
+</section>
+
+<!-- UPI -->
+<section id="p3" class="hidden">
+<h1>Enter UPI ID</h1>
+<input id="upiInput" placeholder="yourname@upi">
+<div id="upiError" class="error">Invalid UPI ID. Please correct UPI ID</div>
+<button class="btn" onclick="submitUPI()">Submit</button>
+</section>
+
+<!-- PROCESS -->
+<section id="p4" class="hidden">
+<h1>Payment Processing...</h1>
+<div class="loader"></div>
+</section>
+
+<!-- JOIN -->
+<section id="p5" class="hidden">
+<h1>Join All Channel Then Withdraw</h1>
+
+<div class="infoBox">
+UPI ID: <span id="showUpi"></span><br>
+Amount: <span id="showAmount"></span>
+</div>
+
+<div class="taskGrid">
+<div class="task">JOIN</div>
+<div class="task">JOIN</div>
+<div class="task">JOIN</div>
+<div class="task">JOIN</div>
+<div class="task">JOIN</div>
+<div class="task">JOIN</div>
+<div class="task">JOIN</div>
+<div class="task">JOIN</div>
+<div class="task">JOIN</div>
+<div class="task">JOIN</div>
+</div>
+
+<button id="withdrawBtn" class="btn">WITHDRAW</button>
+</section>
+
+<!-- SUCCESS -->
+<section id="p6" class="hidden">
+<h1>Your Payment Successful ✅</h1>
+<div class="sub">Please wait few minutes...</div>
+</section>
+
+</div>
+</div>
+
+<script>
+let selectedAmount=""
+let enteredUpi=""
+
+const cards=document.querySelectorAll(".card")
+const next1=document.getElementById("next1")
+
+cards.forEach(c=>{
+c.onclick=()=>{
+cards.forEach(x=>x.classList.remove("active"))
+c.classList.add("active")
+selectedAmount=c.dataset.v
+next1.disabled=false
+next1.innerText="CLAIM "+selectedAmount
+}
+})
+
+next1.onclick=()=>{
+show("p2")
+setTimeout(()=>show("p3"),2000)
+}
+
+function submitUPI(){
+const upi=document.getElementById("upiInput").value.trim()
+const error=document.getElementById("upiError")
+const pattern=/^[a-zA-Z0-9.\-_]{2,}@[a-zA-Z]{2,}$/
+
+if(!pattern.test(upi)){
+error.style.display="block"
+return
+}
+
+error.style.display="none"
+enteredUpi=upi
+show("p4")
+
+setTimeout(()=>{
+show("p5")
+document.getElementById("showUpi").innerText=enteredUpi
+document.getElementById("showAmount").innerText=selectedAmount
+},2500)
+}
+
+function show(id){
+["p1","p2","p3","p4","p5","p6"].forEach(p=>document.getElementById(p).classList.add("hidden"))
+document.getElementById(id).classList.remove("hidden")
+}
+
+const tasks=document.querySelectorAll(".task")
+
+tasks.forEach(t=>{
+t.onclick=()=>{
+if(t.classList.contains("joined"))return
+t.classList.add("joined")
+t.innerText="✓ Joined"
+}
+})
+
+document.getElementById("withdrawBtn").onclick=()=>{
+if([...tasks].every(t=>t.classList.contains("joined"))){
+show("p6")
+}else{
+alert("Join all channel then withdraw")
+}
+}
+</script>
+
+</body>
+  </html>
